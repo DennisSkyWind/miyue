@@ -1,0 +1,9 @@
+# 内部素材与敏感资料（不进公开仓库）
+参考资料/
+素材索引_本书.md
+tools/.desensitize_words.local.txt
+# 构建中间产物
+build/
+__pycache__/
+*.pyc
+.DS_Store
