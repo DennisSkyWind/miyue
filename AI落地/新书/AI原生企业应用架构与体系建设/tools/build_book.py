@@ -144,10 +144,34 @@ FIG_COUNTER = {'n': 0}
 FIG_INDEX = []
 
 
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figures')
+
+
+def fig_svg(num):
+    """若 tools/figures/<num>.html 存在则返回其内容（已绘制的图），否则 None"""
+    p = os.path.join(FIG_DIR, num + '.html')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as fh:
+            c = fh.read().strip()
+        if c:
+            return c
+    return None
+
+
 def render_fig(num, title):
     main, detail, els = parse_fig(title)
     FIG_COUNTER['n'] += 1
     FIG_INDEX.append((num, main, detail, els))
+    svg = fig_svg(num)
+    if svg:
+        return ('<figure class="fig fig-drawn">'
+                '<div class="fig-stage fig-stage-drawn">'
+                '<div class="fig-no">图 %s</div>'
+                '<div class="fig-name">%s</div>'
+                '%s'
+                '</div>'
+                '<figcaption>图 %s　%s</figcaption>'
+                '</figure>') % (inline(num), inline(main), svg, inline(num), inline(main))
     li = ''.join('<li>%s</li>' % inline(e) for e in els)
     els_html = ('<ol class="fig-els">%s</ol>' % li) if li else ''
     return ('<figure class="fig">'
@@ -465,6 +489,10 @@ figure.fig{margin:1.5em 0 1.7em;page-break-inside:avoid;break-inside:avoid}
   overflow-wrap:anywhere;word-break:break-all;line-break:strict}
 .fig-pending{display:inline-block;font-family:var(--sans);font-size:11.5px;color:var(--ink-mute);
   border:1px solid var(--rule);border-radius:2px;padding:2px 9px;letter-spacing:.08em;margin-bottom:12px}
+.fig-stage-drawn{background:#fff;border:1.2px solid var(--rule);border-style:solid;padding:14px 16px 12px}
+.fig-stage-drawn .fig-name{margin-bottom:8px}
+.fig-draw svg{width:100%;height:auto;display:block;max-width:100%}
+.fig-draw text{font-family:var(--sans)}
 .fig-els{margin:0;padding-left:1.5em;font-family:var(--sans);font-size:13px;line-height:1.85;color:var(--ink-soft)}
 .fig-els li{margin:.18em 0}
 .fig-els li::marker{color:var(--accent);font-weight:700}
