@@ -166,7 +166,10 @@ def render_table_fig(cols, rows, kind=None):
             cls = 'fg-tm-cell fg-tm-rowh' if ci == 0 else 'fg-tm-cell'
             cells.append('<div class="%s">%s</div>' % (cls, v))
         grid.append('<div class="fg-tm-row">%s</div>' % ''.join(cells))
-    cols_css = 'style="--fg-tm-cols:%d"' % ncol
+    # ★ 注意：自定义属性的值里含空格，属性值必须整体包在一对引号内。
+    #   早先写成 'style="--fg-tm-cols:%d"' 再拼接，会让引号提前闭合，
+    #   后半段变成无效属性 → 列宽模板整条失效。
+    cols_css = '--fg-tm-cols:%d' % ncol
     # ★ 列宽按内容长度分配：等分会讓"序号列"空 90%、长说明列反而最窄
     weights = []
     for ci in range(ncol):
@@ -182,4 +185,5 @@ def render_table_fig(cols, rows, kind=None):
         tot = sum(weights) or 1.0
         parts = ['minmax(80px,%.2ffr)' % (w / tot * 3.0) for w in weights]
     cols_css += ';--fg-tm-cols-css:%s' % ' '.join(parts)
-    return ('<div class="fg-canvas fg-tmatrix" %s>%s</div>' % (cols_css, ''.join(grid)))
+    return ('<div class="fg-canvas fg-tmatrix" style="%s">%s</div>'
+            % (cols_css, ''.join(grid)))
