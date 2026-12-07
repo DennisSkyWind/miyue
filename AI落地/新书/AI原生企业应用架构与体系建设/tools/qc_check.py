@@ -62,7 +62,7 @@ for f in files:
     n_figs_drawn = len(re.findall(r'<svg\b', text))
 
     # 残留待核实
-    for pat in ['【待核实', '【待确认', '作者']:
+    for pat in ['【待核实', '【待确认'] + load_local_watchlist():
         c = text.count(pat)
         if c:
             issues.append(f'{name} 残留 {pat} ×{c}')
@@ -85,3 +85,19 @@ if issues:
         print('  -', i)
 else:
     print('✅ 质检 0 问题：五段式齐全 / 金句≤25字 / 素材来源已标 / 图示占位已留 / 脱敏通过 / 无残留标记')
+
+
+def load_local_watchlist():
+    """本地敏感词检查表：真实值只存在仓库根的不入库文件里，脚本本身不含真值。"""
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(5):                       # 往上找仓库根
+        p = os.path.join(here, ".sensitive_watchlist.json")
+        if os.path.exists(p):
+            try:
+                return json.load(open(p, encoding="utf-8"))
+            except Exception:
+                return []
+        here = os.path.dirname(here)
+    return []

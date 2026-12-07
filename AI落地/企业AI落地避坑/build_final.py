@@ -218,7 +218,9 @@ def main():
 
     cn = len(re.findall(r"[一-鿿]", text))
     print(f"✅ {OUT.name}  总行数 {text.count(chr(10))}  中文字 {cn:,}")
-    print(f"   待核实 {text.count('【待核实】')}  作者 {text.count('作者')}")
+    print("   待核实 %d  昵称残留 %d"
+          % (text.count('【待核实】'),
+             sum(text.count(w) for w in load_local_watchlist())))
     for kw in load_local_watchlist():
         if kw in text:
             print(f"   !! 敏感命中: {kw}")
