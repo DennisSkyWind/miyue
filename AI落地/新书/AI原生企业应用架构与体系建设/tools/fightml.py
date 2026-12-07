@@ -271,7 +271,9 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-mute);text-a
 /* ---------- 表格型图示（Markdown 表格 -> CSS 结构图） ---------- */
 /* ★ 表格型图示：Markdown 表格 -> CSS 结构图（出版产物零 table 标签） */
 .fg-tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px}
-.fg-tcard{border:1px solid var(--rule);border-radius:4px;background:#fff;padding:9px 11px}
+.fg-tcards--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg-tcard{border:1px solid var(--rule);border-radius:4px;background:#fff;padding:9px 11px;
+  position:relative}
 .fg-tcard-h{font-weight:700;font-size:13.2px;color:var(--accent);margin-bottom:6px;line-height:1.55}
 .fg-tfield{margin-bottom:5px}
 .fg-tfield:last-child{margin-bottom:0}
@@ -281,11 +283,13 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-mute);text-a
 .fg-tlist .fg-tcard{padding:7px 11px}
 .fg-tcmp{border:1px solid var(--rule);border-radius:4px;background:#fff;padding:9px 11px}
 .fg-tcmp-head{display:flex;gap:12px;margin-bottom:8px;border-bottom:1px solid var(--rule);padding-bottom:6px}
-.fg-tcmp-head .fg-tfield-h{flex:1 1 0}
+.fg-tcmp-head .fg-tfield-h{flex:1 1 0;border-left:2px solid var(--accent-soft);
+  padding-left:9px}
 .fg-tcmp-row{display:flex;gap:12px;margin-bottom:8px}
 .fg-tcmp-row:last-child{margin-bottom:0}
 .fg-tcmp-cell{flex:1 1 0;min-width:0;border-left:2px solid var(--accent-soft);padding-left:9px}
-.fg-tmatrix{display:grid;grid-template-columns:repeat(var(--fg-tm-cols,3),minmax(0,1fr));gap:5px}
+.fg-tmatrix{display:grid;grid-template-columns:var(--fg-tm-cols-css,
+  repeat(var(--fg-tm-cols,3),minmax(0,1fr)));gap:5px}
 .fg-tm-row,.fg-tm-h{display:contents}
 .fg-tm-cell{border:1px solid var(--rule);background:#fff;padding:6px 8px;font-size:12px;line-height:1.65}
 .fg-tm-top{background:var(--accent-soft);border-color:#e4d3cc;font-weight:700;font-size:11.8px}
@@ -296,9 +300,32 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-mute);text-a
 .fg-tflow-band:last-child{margin-bottom:0}
 .fg-tflow-tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);
   letter-spacing:.06em;padding-top:2px;min-width:2.6em}
-.fg-tflow-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
-  gap:7px;flex:1 1 auto}
+.fg-tflow-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:16px;flex:1 1 auto}
 .fg-tflow-items .fg-tcard{background:#fbfaf6}
 
 .fig-drawn{background:#fbfaf6}
+
+/* ---------- 顺序表达：步号 · 连接件 · 分流骨架 ---------- */
+/* 卡之间的顺序连接件：把"标题说的五步"变成"画面看得见的五步" */
+.fg-tflow-items .fg-tcard + .fg-tcard::before{content:"\2192";position:absolute;
+  left:-15px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:13px;
+  font-weight:700;line-height:1}
+/* 带与带之间的流转箭头 */
+.fg-tflow-arrow{text-align:center;color:var(--accent);font-size:14px;line-height:1;
+  margin:1px 0 7px;letter-spacing:.1em}
+/* 分流带：一条主干线分出两条路径 */
+.fg-tflow-band--split .fg-tflow-items{position:relative}
+.fg-tflow-band--split .fg-tflow-items::before{content:"";position:absolute;left:-9px;top:-8px;
+  bottom:50%;width:2px;background:var(--accent-soft)}
+.fg-tflow-band--split .fg-tflow-items::after{content:"";position:absolute;left:-9px;top:50%;
+  width:16px;height:2px;background:var(--accent-soft)}
+/* 单字段卡：标题与说明同行，消除大片空白 */
+.fg-tcard--inline{display:flex;align-items:baseline;gap:10px}
+.fg-tcard--inline .fg-tcard-h{flex:0 0 auto;margin-bottom:0}
+.fg-tcard--inline .fg-tfield{flex:1 1 auto;margin-bottom:0;display:flex;align-items:baseline;gap:6px}
+.fg-tcard--inline .fg-tfield-k{flex:0 0 auto;margin-bottom:0}
+/* 步号 */
+.fg-tstep{font-weight:700;color:var(--accent);margin-right:3px}
+
 """

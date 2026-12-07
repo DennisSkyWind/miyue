@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """表格型图示（HTML + CSS 结构图，正文与出版产物都不再出现 <table>）
@@ -105,7 +106,9 @@ def render_table_fig(cols, rows, kind=None):
             cards.append('<div class="fg-tcard">'
                          '<div class="fg-tcard-h">%s</div>%s</div>'
                          % (title, ''.join(fields)))
-        return '<div class="fg-canvas fg-tcards">%s</div>' % ''.join(cards)
+        # ★ 4 张卡时用 2×2：3 列会排成 3+1，第 4 张成孤儿卡
+        extra = ' fg-tcards--2' if len(cards) == 4 else ''
+        return '<div class="fg-canvas fg-tcards%s">%s</div>' % (extra, ''.join(cards))
 
     if kind == FLOW:
         order, groups = [], []
@@ -116,9 +119,12 @@ def render_table_fig(cols, rows, kind=None):
                 groups.append((k, []))
             groups[order.index(k)][1].append(r)
         bands = []
+        step = 0
+        CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
         for k, rs in groups:
             items = []
             for r in rs:
+                step += 1
                 head = r[1] if len(r) > 1 else ''
                 fields = []
                 for ci in range(2, ncol):
@@ -127,14 +133,26 @@ def render_table_fig(cols, rows, kind=None):
                     fields.append('<div class="fg-tfield">'
                                   '<div class="fg-tfield-k">%s</div>'
                                   '<div class="fg-tval">%s</div></div>' % (fk, v))
-                items.append('<div class="fg-tcard">'
-                             '<div class="fg-tcard-h">%s</div>%s</div>'
-                             % (head, ''.join(fields)))
-            bands.append('<div class="fg-tflow-band">'
+                # ★ 单字段卡（只有一行说明）→ 标题与说明同行，消除大片空白
+                inline = ' fg-tcard--inline' if len(fields) == 1 else ''
+                mark = ('<span class="fg-tstep">%s</span>'
+                        % CIRC[step - 1]) if step <= len(CIRC) else ''
+                items.append('<div class="fg-tcard%s">'
+                             '<div class="fg-tcard-h">%s%s</div>%s</div>'
+                             % (inline, mark, head, ''.join(fields)))
+            # ★ 带内多于一张卡 → 这条带是"分流"，加骨架
+            split = ' fg-tflow-band--split' if len(items) > 1 else ''
+            bands.append('<div class="fg-tflow-band%s">'
                          '<span class="fg-tflow-tag">%s</span>'
                          '<div class="fg-tflow-items">%s</div></div>'
-                         % (k, ''.join(items)))
-        return '<div class="fg-canvas fg-tflow">%s</div>' % ''.join(bands)
+                         % (split, k, ''.join(items)))
+        # ★ 带与带之间加流转箭头，把并列关系改成流转关系
+        out = []
+        for i, b in enumerate(bands):
+            if i:
+                out.append('<div class="fg-tflow-arrow">\u2193</div>')
+            out.append(b)
+        return '<div class="fg-canvas fg-tflow">%s</div>' % ''.join(out)
 
     # MATRIX
     grid = []
@@ -149,4 +167,19 @@ def render_table_fig(cols, rows, kind=None):
             cells.append('<div class="%s">%s</div>' % (cls, v))
         grid.append('<div class="fg-tm-row">%s</div>' % ''.join(cells))
     cols_css = 'style="--fg-tm-cols:%d"' % ncol
+    # ★ 列宽按内容长度分配：等分会讓"序号列"空 90%、长说明列反而最窄
+    weights = []
+    for ci in range(ncol):
+        vals = [re.sub(r'<[^>]+>', '', rows[r][ci])
+                for r in range(len(rows)) if ci < len(rows[r])]
+        avg = (sum(len(v) for v in vals) / len(vals)) if vals else 1.0
+        weights.append(max(avg, 4.0))
+    if ncol >= 2 and weights[0] <= 5.0:
+        rest = weights[1:]
+        tot = sum(rest) or 1.0
+        parts = ['52px'] + ['minmax(110px,%.2ffr)' % (w / tot * 3.0) for w in rest]
+    else:
+        tot = sum(weights) or 1.0
+        parts = ['minmax(80px,%.2ffr)' % (w / tot * 3.0) for w in weights]
+    cols_css += ';--fg-tm-cols-css:%s' % ' '.join(parts)
     return ('<div class="fg-canvas fg-tmatrix" %s>%s</div>' % (cols_css, ''.join(grid)))

@@ -9,18 +9,28 @@ cd "$(dirname "$0")/.."
 
 BASE="AI原生企业应用架构与体系建设_出版版"
 
-echo "▶ 1/5 分章正文 → 完整版 Markdown（作者审阅稿）"
+echo "▶ 1/6 分章正文 → 完整版 Markdown（作者审阅稿）"
 python3 tools/build_markdown.py
 
-echo "▶ 2/5 Markdown → HTML"
+echo "▶ 2/6 Markdown → HTML"
 python3 tools/build_book.py
 
-echo "▶ 3/5 HTML → EPUB3"
+echo "▶ 2.6/6 生成图示样式单源（tools/fig_style.css ← fightml.FIG_CSS）"
+python3 - << 'GENEOF'
+import os, sys
+sys.path.insert(0, os.path.join(os.getcwd(), 'tools'))
+import fightml
+open('tools/fig_style.css', 'w', encoding='utf-8').write(fightml.FIG_CSS)
+print('  fig_style.css %d 字节' % len(fightml.FIG_CSS))
+GENEOF
+
+echo "▶ 3/6 HTML → EPUB3"
 pandoc "${BASE}.html" \
   --from=html --to=epub3 \
   --split-level=2 \
   --toc --toc-depth=3 \
   --css=tools/epub_style.css \
+  --css=tools/fig_style.css \
   --lua-filter=tools/flatten_div.lua \
   --metadata title="AI原生企业应用架构与体系建设" \
   --metadata author="AI 落地实践者" \
@@ -28,7 +38,7 @@ pandoc "${BASE}.html" \
   --metadata description="不是改造存量系统，而是建立一套全新的公司级 AI Native 应用架构" \
   -o "${BASE}.epub"
 
-echo "▶ 4/5 HTML → PDF (A5)"
+echo "▶ 4/6 HTML → PDF (A5)"
 chromium-browser --headless=new --no-sandbox --disable-gpu \
   --disable-dev-shm-usage --hide-scrollbars \
   --no-pdf-header-footer \
@@ -37,7 +47,7 @@ chromium-browser --headless=new --no-sandbox --disable-gpu \
   --print-to-pdf="${BASE}_A5.pdf" \
   "file://$(pwd)/${BASE}.html" 2>/dev/null
 
-echo "▶ 5/5 核验"
+echo "▶ 5/6 核验"
 python3 - << 'PYEOF'
 import re, zipfile, os, json
 

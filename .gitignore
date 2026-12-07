@@ -7,3 +7,10 @@
 **/.desensitize_words.local.txt
 __pycache__/
 *.pyc
+
+# 图示样式单源：由构建时从 fightml.FIG_CSS 自动生成
+**/fig_style.css
+
+# ---- 第一本书素材原件：真实企业文件原文，不进公开仓库 ----
+AI落地/企业AI落地避坑/素材资料/
+!AI落地/企业AI落地避坑/素材资料/灵感池_第三本书.md
