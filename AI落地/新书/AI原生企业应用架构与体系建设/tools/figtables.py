@@ -140,12 +140,14 @@ def render_table_fig(cols, rows, kind=None):
                 items.append('<div class="fg-tcard%s">'
                              '<div class="fg-tcard-h">%s%s</div>%s</div>'
                              % (inline, mark, head, ''.join(fields)))
-            # ★ 带内多于一张卡 → 这条带是"分流"，加骨架
+            # ★ 带内多于一张卡：加竖轴（顺序可读）+ 分流骨架
             split = ' fg-tflow-band--split' if len(items) > 1 else ''
-            bands.append('<div class="fg-tflow-band%s">'
+            # ★ 所有带都挂轴，步号位置统一（单卡带也保持一致）
+            seq = ' fg-tflow-band--seq'
+            bands.append('<div class="fg-tflow-band%s%s">'
                          '<span class="fg-tflow-tag">%s</span>'
                          '<div class="fg-tflow-items">%s</div></div>'
-                         % (split, k, ''.join(items)))
+                         % (split, seq, k, ''.join(items)))
         # ★ 带与带之间加流转箭头，把并列关系改成流转关系
         out = []
         for i, b in enumerate(bands):

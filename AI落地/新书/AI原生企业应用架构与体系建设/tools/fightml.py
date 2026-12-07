@@ -328,4 +328,18 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-mute);text-a
 /* 步号 */
 .fg-tstep{font-weight:700;color:var(--accent);margin-right:3px}
 
+
+/* ---------- 顺序的第三条表达：竖轴（spine） ----------
+   同行的 → 连接件在换行时失效，所以给顺序带加一条竖轴，
+   步号挂在轴上、卡片挂在轴右——无论网格怎么换行，顺序都读得出来。 */
+.fg-tflow-band--seq{position:relative;padding-left:26px}
+.fg-tflow-band--seq::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;
+  width:2px;background:var(--accent-soft)}
+.fg-tflow-band--seq .fg-tcard .fg-tstep{position:absolute;left:-24px;top:9px;
+  width:22px;height:22px;line-height:20px;text-align:center;border-radius:50%;
+  background:#fff;border:2px solid var(--accent);font-size:12px}
+.fg-tflow-band--seq .fg-tflow-items{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.fg-tflow-band--seq .fg-tcard{min-width:0}
+.fg-tflow-band--seq .fg-tval{overflow-wrap:anywhere}
+
 """
