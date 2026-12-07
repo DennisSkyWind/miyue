@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">三类角色的门槛分布</text>
+<text x="450.0" y="502" font-size="11.5" fill="#666666" text-anchor="middle">图 16-2 开发=建与配；项目经理与组长层=拿结论做判断；业务侧对接人=交数据</text>
+<rect x="60" y="40" width="96.15" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="108.075" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">开发=建与配</text>
+<rect x="170.15" y="40" width="200" height="44" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="270.15" y="58.05" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">项目经理与组长层=拿结论做</text>
+<text x="270.15" y="75.05" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">判断</text>
+<rect x="384.15" y="40" width="148.15" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="458.22499999999997" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">业务侧对接人=交数据</text>
+</svg>

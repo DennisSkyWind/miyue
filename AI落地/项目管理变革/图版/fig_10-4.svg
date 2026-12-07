@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">异构汇总的两条路线</text>
+<text x="450.0" y="490" font-size="11.5" fill="#666666" text-anchor="middle">图 10-4 左=要求各系统改表统一 schema：改动量随系统数×指标数增长、遇抵触停滞；右=要素集</text>
+<text x="450.0" y="505" font-size="11.5" fill="#666666" text-anchor="middle">+说明书抽取：底下不动、抽取层消化差异</text>
+<rect x="56" y="110" width="176" height="62" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="144.0" y="128.875" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">左=要求各系统改表统一</text>
+<text x="144.0" y="145.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">schema：改动量随系统数</text>
+<text x="144.0" y="161.875" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">×指标数增长</text>
+<line x1="232" y1="135" x2="254" y2="135" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="258" y="110" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="346.0" y="129.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">遇抵触停滞</text>
+<line x1="434" y1="135" x2="456" y2="135" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="460" y="110" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="548.0" y="129.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">右=要素集+说明书抽取</text>
+<line x1="636" y1="135" x2="658" y2="135" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="662" y="110" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="750.0" y="129.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">底下不动</text>
+<path d="M 838 130 L 838 158 L 64 158 L 64 212" fill="none" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="56" y="210" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="144.0" y="229.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">抽取层消化差异</text>
+</svg>

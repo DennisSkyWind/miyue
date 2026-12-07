@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">同一条汇总链路的两种形态</text>
+<text x="450.0" y="490" font-size="11.5" fill="#666666" text-anchor="middle">图 10-3 上=Excel 手工：收集→对齐→补缺→核对→出报，五步全人做；下=数据化：库中直取→自动</text>
+<text x="450.0" y="505" font-size="11.5" fill="#666666" text-anchor="middle">识别→自动汇总→人只看差异</text>
+<rect x="56" y="110" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="144.0" y="129.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">上=Excel 手工</text>
+<line x1="232" y1="135" x2="254" y2="135" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="258" y="110" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="346.0" y="129.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">收集</text>
+<line x1="434" y1="135" x2="456" y2="135" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="460" y="110" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="548.0" y="129.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">对齐</text>
+<line x1="636" y1="135" x2="658" y2="135" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="662" y="110" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="750.0" y="129.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">补缺</text>
+<path d="M 838 130 L 838 158 L 64 158 L 64 212" fill="none" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="56" y="210" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="144.0" y="229.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">核对</text>
+<line x1="232" y1="235" x2="254" y2="235" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="258" y="210" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="346.0" y="229.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">出报，五步全人做</text>
+<line x1="434" y1="235" x2="456" y2="235" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="460" y="210" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="548.0" y="229.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">下=数据化</text>
+<line x1="636" y1="235" x2="658" y2="235" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="662" y="210" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="750.0" y="229.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">库中直取</text>
+<path d="M 838 230 L 838 258 L 64 258 L 64 312" fill="none" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="56" y="310" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="144.0" y="329.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">自动识别</text>
+<line x1="232" y1="335" x2="254" y2="335" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="258" y="310" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="346.0" y="329.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">自动汇总</text>
+<line x1="434" y1="335" x2="456" y2="335" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="460" y="310" width="176" height="30" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="548.0" y="329.375" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">人只看差异</text>
+</svg>

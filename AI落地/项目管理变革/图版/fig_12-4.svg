@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">一个关键指标从发布到各子系统落地的链路</text>
+<text x="450.0" y="490" font-size="11.5" fill="#666666" text-anchor="middle">图 12-4 PMO 发布 → 8 个子系统各自 1~2 天改造 → 说明书更新 → 汇总抽取带上新指标；缺失者</text>
+<text x="450.0" y="505" font-size="11.5" fill="#666666" text-anchor="middle">走 12.5 的自诊断回路</text>
+<circle cx="450.0" cy="270.0" r="150" fill="none" stroke="#c7d0f5" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="450" cy="120" r="8" fill="#667eea"/>
+<text x="450" y="142" font-size="12.5" fill="#333333" text-anchor="middle">PMO 发布</text>
+<circle cx="593" cy="224" r="8" fill="#667eea"/>
+<text x="593" y="246" font-size="12.5" fill="#333333" text-anchor="middle">8 个子系统各自</text>
+<text x="593" y="261" font-size="12.5" fill="#333333" text-anchor="middle">1~2 天改造</text>
+<circle cx="538" cy="391" r="8" fill="#667eea"/>
+<text x="538" y="413" font-size="12.5" fill="#333333" text-anchor="middle">说明书更新</text>
+<circle cx="362" cy="391" r="8" fill="#667eea"/>
+<text x="362" y="377" font-size="12.5" fill="#333333" text-anchor="middle">汇总抽取带上新指标</text>
+<circle cx="307" cy="224" r="8" fill="#667eea"/>
+<text x="307" y="210" font-size="12.5" fill="#333333" text-anchor="middle">缺失者走 12.5</text>
+<text x="307" y="225" font-size="12.5" fill="#333333" text-anchor="middle">的自诊断回路</text>
+<text x="450.0" y="274.0" font-size="13" fill="#666666" text-anchor="middle">闭环</text>
+</svg>

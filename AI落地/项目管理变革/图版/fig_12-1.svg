@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">多个子系统与汇总智能体之间各挂一份指标说明书；说明书用"指标 → 表 → 字段"三列箭头指向数据位置</text>
+<text x="450.0" y="502" font-size="11.5" fill="#666666" text-anchor="middle">图 12-1 说明书用"指标 → 表 → 字段"三列箭头指向数据位置</text>
+<rect x="56" y="110" width="176" height="46" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="144.0" y="129.125" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">多个子系统与汇总智能体之间</text>
+<text x="144.0" y="145.625" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">各挂一份指标说明书</text>
+<line x1="232" y1="135" x2="254" y2="135" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="258" y="110" width="176" height="46" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="346.0" y="129.125" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">说明书用"指标 → 表 →字段"</text>
+<text x="346.0" y="145.625" font-size="12.5" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">三列箭头指向数据位置</text>
+</svg>

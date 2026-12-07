@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<rect width="1000" height="700" fill="#ffffff"/>
+<text x="500.0" y="46" font-size="23" fill="#333333" text-anchor="middle" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">一张图看懂《AI 项目管理的变革》</text>
+<text x="500.0" y="72" font-size="12" fill="#666666" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">（结构取自《详细目录 v3.0》，章节名未改）</text>
+<rect x="70" y="92" width="860" height="74" rx="8" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="92" y="118" font-size="15.5" fill="#3a4a9a" text-anchor="start" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">引言</text>
+<text x="92" y="140" font-size="12.5" fill="#333333" text-anchor="start" font-family="PingFang SC,Microsoft YaHei,sans-serif">AI 项目没有结束，所以管理方式必须先变</text>
+<text x="910" y="118" font-size="12.5" fill="#3a4a9a" text-anchor="end" font-family="PingFang SC,Microsoft YaHei,sans-serif">1 章/节</text>
+<rect x="70" y="180" width="860" height="92" rx="8" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="92" y="206" font-size="15.5" fill="#3a4a9a" text-anchor="start" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">第一编　为什么旧办法失效</text>
+<text x="92" y="228" font-size="12.5" fill="#333333" text-anchor="start" font-family="PingFang SC,Microsoft YaHei,sans-serif">AI 项目没有结束 · 三个快与两条轨 · 增益型与门槛型 · 业务部门的能力阶梯 · 编排会过时底座不会</text>
+<text x="910" y="206" font-size="12.5" fill="#3a4a9a" text-anchor="end" font-family="PingFang SC,Microsoft YaHei,sans-serif">5 章/节</text>
+<rect x="70" y="286" width="860" height="74" rx="8" fill="#e8f5e9" stroke="#a5d6a7" stroke-width="1"/>
+<text x="92" y="312" font-size="15.5" fill="#2e7d32" text-anchor="start" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">第二编　怎么选</text>
+<text x="92" y="334" font-size="12.5" fill="#333333" text-anchor="start" font-family="PingFang SC,Microsoft YaHei,sans-serif">需求怎么进来 · 基建合并场景不合并 · 评价指标也会过期</text>
+<text x="910" y="312" font-size="12.5" fill="#2e7d32" text-anchor="end" font-family="PingFang SC,Microsoft YaHei,sans-serif">3 章/节</text>
+<rect x="70" y="374" width="860" height="92" rx="8" fill="#e8f5e9" stroke="#a5d6a7" stroke-width="1"/>
+<text x="92" y="400" font-size="15.5" fill="#2e7d32" text-anchor="start" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">第三编　怎么管</text>
+<text x="92" y="422" font-size="12.5" fill="#333333" text-anchor="start" font-family="PingFang SC,Microsoft YaHei,sans-serif">人人皆软件 · 统一底座不等于统一界面 · 核心要素与最小要素集 · 面向 Agent 的说明书 · 多层智能体与逐级汇总</text>
+<text x="910" y="400" font-size="12.5" fill="#2e7d32" text-anchor="end" font-family="PingFang SC,Microsoft YaHei,sans-serif">5 章/节</text>
+<rect x="70" y="480" width="860" height="92" rx="8" fill="#fff3e0" stroke="#ffcc80" stroke-width="1"/>
+<text x="92" y="506" font-size="15.5" fill="#bd3f00" text-anchor="start" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">第四编　怎么活下来</text>
+<text x="92" y="528" font-size="12.5" fill="#333333" text-anchor="start" font-family="PingFang SC,Microsoft YaHei,sans-serif">从制度到关键指标 · 选一个阻力最小的战场 · 项目不背培训 · 永续治理 · 失误清单（回归复现与假逾期）</text>
+<text x="910" y="506" font-size="12.5" fill="#bd3f00" text-anchor="end" font-family="PingFang SC,Microsoft YaHei,sans-serif">5 章/节</text>
+<rect x="70" y="586" width="860" height="92" rx="8" fill="#ffebee" stroke="#ef9a9a" stroke-width="1"/>
+<text x="92" y="612" font-size="15.5" fill="#c62828" text-anchor="start" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">附录 A~F</text>
+<text x="92" y="634" font-size="12.5" fill="#333333" text-anchor="start" font-family="PingFang SC,Microsoft YaHei,sans-serif">与既有管理框架的对照 · 需求评估表模板 · 核心要素集与最小要素契约 · 指标说明书模板 · 落地自检 20 条 · 术语表</text>
+<text x="910" y="612" font-size="12.5" fill="#c62828" text-anchor="end" font-family="PingFang SC,Microsoft YaHei,sans-serif">6 章/节</text>
+<text x="500.0" y="706" font-size="13" fill="#bd3f00" text-anchor="middle" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif">核心命题：AI 时代 PM 的核心能力不是「会用 AI」，而是重新设计责任的交接面</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">三层各自的动作清单</text>
+<text x="450.0" y="502" font-size="11.5" fill="#666666" text-anchor="middle">图 9-2 PMO：汇总/穿透/绩效；PM：收集/审批/协调；成员：填日报/填考勤</text>
+<rect x="60" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="100.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">PMO</text>
+<rect x="154" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="194.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">汇总</text>
+<rect x="248" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="288.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">穿透</text>
+<rect x="342" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="382.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">绩效</text>
+<rect x="436" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="476.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">PM</text>
+<rect x="530" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="570.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">收集</text>
+<rect x="624" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="664.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">审批</text>
+<rect x="718" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="758.0" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">协调</text>
+</svg>

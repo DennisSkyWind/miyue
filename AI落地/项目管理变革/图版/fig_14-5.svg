@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">两种失败形态对照</text>
+<text x="450.0" y="502" font-size="11.5" fill="#666666" text-anchor="middle">图 14-5 左=制度堆积：条数↑、执行率↓、抽查成本↑；右=口号堆积：可执行字段=0、机器无法执行</text>
+<text x="245.0" y="46" font-size="14" font-weight="700" fill="#c62828" text-anchor="middle">旧 / 错</text>
+<rect x="50.0" y="70" width="390.0" height="22" rx="6" fill="#ffebee" stroke="#ef9a9a" stroke-width="1"/>
+<text x="245.0" y="85.55" font-size="13" fill="#c62828" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">左=制度堆积</text>
+<rect x="50.0" y="104" width="390.0" height="22" rx="6" fill="#ffebee" stroke="#ef9a9a" stroke-width="1"/>
+<text x="245.0" y="119.55" font-size="13" fill="#c62828" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">条数↑、执行率↓、抽查成本↑</text>
+<rect x="50.0" y="138" width="390.0" height="22" rx="6" fill="#ffebee" stroke="#ef9a9a" stroke-width="1"/>
+<text x="245.0" y="153.55" font-size="13" fill="#c62828" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">右=口号堆积</text>
+<text x="655.0" y="46" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">新 / 对</text>
+<rect x="460.0" y="70" width="390.0" height="22" rx="6" fill="#e8f5e9" stroke="#a5d6a7" stroke-width="1"/>
+<text x="655.0" y="85.55" font-size="13" fill="#2e7d32" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">可执行字段=0</text>
+<rect x="460.0" y="104" width="390.0" height="22" rx="6" fill="#e8f5e9" stroke="#a5d6a7" stroke-width="1"/>
+<text x="655.0" y="119.55" font-size="13" fill="#2e7d32" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">机器无法执行</text>
+</svg>

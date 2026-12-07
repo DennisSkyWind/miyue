@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#667eea"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#f44336"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="26" font-size="15" font-weight="700" fill="#3a4a9a" text-anchor="middle">应用层 vs 底座层的资产分层图</text>
+<text x="450.0" y="490" font-size="11.5" fill="#666666" text-anchor="middle">图 5-1 上层：编排层——工作流/提示词/切片策略/SQL 管道，标注"会被颠覆"；下层：底座层——数据</text>
+<text x="450.0" y="505" font-size="11.5" fill="#666666" text-anchor="middle">/知识/规则，标注"不会过时"；中间箭头标注"范式迁移"</text>
+<text x="52" y="66" font-size="13" font-weight="700" fill="#3a4a9a">上层</text>
+<rect x="130" y="40" width="116.3" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="188.15" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">编排层——工作流</text>
+<rect x="260.3" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="300.3" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">提示词</text>
+<rect x="354.3" y="40" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="394.3" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">切片策略</text>
+<rect x="448.3" y="40" width="183.9" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="540.25" y="61.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">SQL 管道，标注"会被颠覆"</text>
+<text x="52" y="140" font-size="13" font-weight="700" fill="#3a4a9a">下层</text>
+<rect x="130" y="114" width="103.3" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="181.65" y="135.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">底座层——数据</text>
+<rect x="247.3" y="114" width="80" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="287.3" y="135.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">知识</text>
+<rect x="341.3" y="114" width="155.3" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="418.95000000000005" y="135.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">规则，标注"不会过时"</text>
+<line x1="170" y1="78" x2="170" y2="110" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="52" y="214" font-size="13" font-weight="700" fill="#3a4a9a">中间</text>
+<rect x="130" y="188" width="142.3" height="34" rx="6" fill="#eef1fd" stroke="#c7d0f5" stroke-width="1"/>
+<text x="201.15" y="209.55" font-size="13" fill="#3a4a9a" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">箭头标注"范式迁移"</text>
+<line x1="170" y1="152" x2="170" y2="184" stroke="#667eea" stroke-width="1.6" marker-end="url(#ah)"/>
+</svg>
