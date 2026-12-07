@@ -20,3 +20,6 @@ AI落地/企业AI落地避坑/素材资料/desensitize_pass3.py
 AI落地/企业AI落地避坑/素材资料/convert_to_md.py
 # 本地敏感词检查表（含真实值，不入库）
 AI落地/企业AI落地避坑/.sensitive_watchlist.json
+
+# 仓库根的本地敏感词表（含真实值，不入库）
+/.sensitive_watchlist.json
