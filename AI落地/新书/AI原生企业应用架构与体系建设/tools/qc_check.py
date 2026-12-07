@@ -17,6 +17,21 @@ words = []
 if os.path.exists(WL):
     words = [w.strip() for w in open(WL, encoding='utf-8') if w.strip() and not w.startswith('#')]
 
+def load_local_watchlist():
+    """本地敏感词检查表：真实值只存在仓库根的不入库文件里，脚本本身不含真值。"""
+    import json
+    here = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(8):                       # 往上找仓库根
+        p = os.path.join(here, ".sensitive_watchlist.json")
+        if os.path.exists(p):
+            try:
+                return json.load(open(p, encoding="utf-8"))
+            except Exception:
+                return []
+        here = os.path.dirname(here)
+    return []
+
+
 files = sorted(glob.glob(os.path.join(ROOT, '正文', '*.md')))
 issues = []
 total_zh = 0
@@ -86,18 +101,3 @@ if issues:
 else:
     print('✅ 质检 0 问题：五段式齐全 / 金句≤25字 / 素材来源已标 / 图示占位已留 / 脱敏通过 / 无残留标记')
 
-
-def load_local_watchlist():
-    """本地敏感词检查表：真实值只存在仓库根的不入库文件里，脚本本身不含真值。"""
-    import json
-    import os
-    here = os.path.dirname(os.path.abspath(__file__))
-    for _ in range(5):                       # 往上找仓库根
-        p = os.path.join(here, ".sensitive_watchlist.json")
-        if os.path.exists(p):
-            try:
-                return json.load(open(p, encoding="utf-8"))
-            except Exception:
-                return []
-        here = os.path.dirname(here)
-    return []
