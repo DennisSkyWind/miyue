@@ -233,7 +233,7 @@ def preprocess(text):
     t = t.replace('# 【新增核心章节】', '# ').replace('# 【新增】', '# ')
     t = re.sub(r'(?<=\s)新增$', '', t, flags=re.M)
     # 脱敏：真实企业名统一改为泛称
-    for real, safe in [('某药企','某药企'),('某药企','某药企'),('云药集团','某药企')]:
+    for real, safe in [('某药企集团','某药企'),('某药企','某药企'),('云药集团','某药企')]:
         t = t.replace(real, safe)
     return t
 
