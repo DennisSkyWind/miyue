@@ -9,7 +9,7 @@
 - 出版排版：中英文间距、直角引号、表格、页眉页脚样式。
 """
 import re, html, os, glob, json, sys
-import figcontent, fightml
+import figcontent, fightml, figtables
 
 ROOT = "/home/ubuntu/miyue/AI落地/新书/AI原生企业应用架构与体系建设"
 SRC_DIR = os.path.join(ROOT, "正文")
@@ -199,6 +199,47 @@ def render_fig(num, title):
                             els_html, inline(num), inline(main))
 
 
+def _parse_md_table_block(text):
+    """从一段文本里解析 Markdown 表格 -> (cols_html, rows_html)。
+
+    单元格已完成行内 Markdown 渲染。返回 None 表示不是表格。
+    """
+    raw = []
+    for ln in text.split('\n'):
+        s = ln.strip()
+        if s.startswith('|') and s.endswith('|') and len(s) > 2:
+            raw.append(s)
+    if len(raw) < 2:
+        return None
+    cells = [[c.strip() for c in r.strip('|').split('|')] for r in raw]
+    cells = [c for c in cells
+             if not all(re.match(r'^:?-{2,}:?$', x) for x in c)]
+    if len(cells) < 2:
+        return None
+    head = [inline(c) for c in cells[0]]
+    body = [[inline(c) for c in r] for r in cells[1:]]
+    return head, body
+
+
+def render_table_fig(num, title, tbl, numbered=True):
+    """表格型图示：Markdown 表格 -> CSS 结构图（产物里不再出现 <table>）。"""
+    cols, rows = tbl
+    kind = figtables.pick_layout_for(cols, rows)
+    body = figtables.render_table_fig(cols, rows, kind)
+    if numbered:
+        FIG_COUNTER['n'] += 1
+        FIG_INDEX.append((num, title, '', []))
+        head = ('<div class="fig-no">图 %s</div>'
+                '<div class="fig-name">%s</div>' % (inline(num), inline(title)))
+        cap = '<figcaption>图 %s　%s</figcaption>' % (inline(num), inline(title))
+    else:
+        head = '<div class="fig-name">%s</div>' % inline(title)
+        cap = ''
+    return ('<figure class="fig fig-drawn">'
+            '<div class="fig-stage fig-stage-drawn">%s%s</div>'
+            '%s</figure>' % (head, body, cap))
+
+
 # ---------------- 块级解析 ----------------
 def parse_md(md):
     """把 markdown 转成 html 片段"""
@@ -210,9 +251,30 @@ def parse_md(md):
         l = lines[i]
         stripped = l.strip()
 
-        # 图示
+        # 图示（★ 占位后紧跟表格时，整块渲染成 CSS 表格图）
         m = FIG_RE.match(stripped)
         if m:
+            j = i + 1
+            tbl_lines = []
+            while j < len(lines):
+                s = lines[j].strip()
+                if not s.startswith('>'):
+                    break
+                inner = s.lstrip('>').strip()
+                if not inner:
+                    j += 1
+                    continue
+                if inner.startswith('|'):
+                    tbl_lines.append(inner)
+                    j += 1
+                    continue
+                break
+            if len(tbl_lines) >= 2:
+                tbl = _parse_md_table_block('\n'.join(tbl_lines))
+                if tbl:
+                    out.append(render_table_fig(m.group(1), m.group(2), tbl))
+                    i = j
+                    continue
             out.append(render_fig(m.group(1), m.group(2)))
             i += 1
             continue
@@ -237,8 +299,10 @@ def parse_md(md):
                 tds = ''.join('<td>%s</td>' % inline(c if i < len(r) else '')
                                for i, c in enumerate(r))
                 trs.append('<tr>%s</tr>' % tds)
-            out.append('<div class="tbl-wrap"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
-                       % (th, ''.join(trs)))
+            # ★ 不再输出 <table>：改渲染成 CSS 表格图（无编号兜底）
+            out.append(render_table_fig('', '', ([inline(c) for c in head],
+                                                 [[inline(c) for c in r] for r in body]),
+                                         numbered=False))
             in_table = False
             continue
 

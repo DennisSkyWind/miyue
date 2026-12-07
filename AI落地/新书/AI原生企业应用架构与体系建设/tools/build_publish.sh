@@ -55,6 +55,9 @@ hits = {w: len(re.findall(re.escape(w), t)) for w in words}
 hits = {k: v for k, v in hits.items() if v}
 print(f"  ★脱敏扫描: 通用词{len(re.findall(r'【待核实', t))}  本地词表命中{hits if hits else '0'}")
 print(f"  ★图示: <figure>块{h.count('<figure')}  图号{len(set(re.findall(r'图\s*([0-9A-Z]+-[0-9]+)', h)))}  待绘{h.count('fig-pending')}  已绘{h.count('fig-stage-drawn')}")
+# ★ 精确统计真实 table 元素（排除 CSS 注释里的字面量）
+n_table = len(re.findall(r'<table[\s>]', h))
+print(f"  ★表格标签: {n_table}（正文表格已全部转为 CSS 信息图）")
 
 z = zipfile.ZipFile(BASE + '.epub')
 chs = [n for n in z.namelist() if re.match(r'EPUB/text/ch\d+\.xhtml$', n)]
