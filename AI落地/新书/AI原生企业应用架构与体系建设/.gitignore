@@ -6,4 +6,11 @@ tools/.desensitize_words.local.txt
 build/
 __pycache__/
 *.pyc
+.DS.txt
 .DS_Store
+
+# ★ 已废弃的 SVG 图示管线（2026-12-02 起改用 HTML+CSS 结构渲染，见 tools/fightml.py）
+# 这两个文件保留在本地仅作历史参考，不再被构建链引用，也不入仓库
+tools/figures/
+tools/figgen.py
+tools/make_figures.py

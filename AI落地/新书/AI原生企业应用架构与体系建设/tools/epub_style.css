@@ -21,3 +21,98 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 img { max-width: 100%; }
 .nav { text-align: right; font-size: .9em; margin: 1.5em 0; }
 a { color: inherit; text-decoration: none; }
+
+/* ===== 图示（HTML+CSS 结构） ===== */
+
+/* ---------- 图示（HTML+CSS 结构，无外部图片） ---------- */
+figure.fig{margin:1.5em 0 1.7em;page-break-inside:avoid;break-inside:avoid}
+.fig-stage{background:#fbfaf6;border:1.5px dashed var(--rule);border-radius:4px;
+  padding:20px 24px 18px;position:relative;text-align:left}
+.fig-no{font-family:var(--sans);font-size:12px;letter-spacing:.16em;color:var(--accent);
+  margin-bottom:6px;font-weight:600}
+.fig-name{font-family:var(--sans);font-size:15.5px;font-weight:700;color:var(--ink);
+  line-height:1.6;margin-bottom:4px}
+.fig-detail{font-size:13.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:12px;
+  overflow-wrap:anywhere;word-break:break-all;line-break:strict}
+.fig-pending{display:inline-block;font-family:var(--sans);font-size:11.5px;color:var(--ink-mute);
+  border:1px solid var(--rule);border-radius:2px;padding:2px 9px;letter-spacing:.08em;margin-bottom:12px}
+.fig-stage-drawn{background:#fff;border:1.2px solid var(--rule);border-style:solid;
+  padding:14px 16px 12px}
+.fig-stage-drawn .fig-name{margin-bottom:10px}
+.fig-els{margin:0;padding-left:1.5em;font-family:var(--sans);font-size:13px;line-height:1.85;color:var(--ink-soft)}
+.fig-els li{margin:.18em 0}
+.fig-els li::marker{color:var(--accent);font-weight:700}
+figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-mute);text-align:center;
+  margin-top:9px;letter-spacing:.02em}
+
+/* 图示画布 */
+.fg-canvas{font-family:var(--sans);margin:2px 0 4px}
+.fg-node,.fg-card,.fg-chip,.fg-cell,.fg-stage-cell{
+  border:1px solid var(--rule);background:#fff;border-radius:4px;
+  font-size:12.8px;line-height:1.55;color:var(--ink);
+  padding:8px 10px;text-align:center;word-break:break-word;overflow-wrap:anywhere}
+.fg-node{flex:1 1 0;min-width:0}
+.fg-arrow{flex:0 0 auto;color:var(--accent);font-weight:700;font-size:15px;
+  align-self:center;padding:0 2px;line-height:1}
+.fg-row{display:flex;align-items:stretch;gap:6px;margin-bottom:10px;flex-wrap:nowrap}
+.fg-row:last-child{margin-bottom:0}
+.fg-canvas.fg-flow .fg-row{flex-wrap:wrap}
+.fg-canvas.fg-flow .fg-row .fg-node{flex:1 1 150px}
+
+/* 分层 */
+.fg-layer{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);
+  background:#fbfaf6;border-radius:4px;padding:8px 10px;margin-bottom:8px}
+.fg-layer:last-child{margin-bottom:0}
+.fg-layer-tag{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--accent);
+  letter-spacing:.06em}
+.fg-layer-items{display:flex;gap:8px;flex:1 1 auto;flex-wrap:wrap}
+.fg-layer-items .fg-chip{flex:0 1 auto;padding:6px 10px;font-size:12.3px}
+
+/* 对照 */
+.fg-cmp-row{display:flex;gap:12px;margin-bottom:8px}
+.fg-cmp-row:last-child{margin-bottom:0}
+.fg-cmp-cell{flex:1 1 0;min-width:0;border:1px solid var(--rule);background:#fff;
+  border-radius:4px;padding:8px 10px;font-size:12.8px;line-height:1.55;text-align:center;
+  word-break:break-word;overflow-wrap:anywhere;min-height:2.4em}
+.fg-cmp-cell:empty{background:transparent;border-style:dashed}
+
+/* 矩阵 */
+.fg-matrix{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;
+  gap:6px;align-items:stretch}
+.fg-axis-y{grid-column:1;grid-row:2;display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--ink-mute);letter-spacing:.06em;white-space:nowrap}
+.fg-axis-x{grid-column:2;grid-row:3;text-align:center;font-size:11px;color:var(--ink-mute);
+  letter-spacing:.06em;padding-top:2px}
+.fg-grid{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(var(--fg-cols,3),1fr);
+  gap:6px;border:1px solid var(--rule);border-radius:4px;padding:6px;background:#fbfaf6}
+.fg-cell{font-size:12.2px;padding:7px 8px}
+.fg-cell-alt{background:var(--accent-soft);border-color:#e4d3cc}
+.fg-cell-empty{background:transparent;border-style:dashed}
+
+/* 阶段 */
+.fg-stage{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.fg-stage-cell{flex:1 1 130px;display:flex;flex-direction:column;gap:6px;align-items:center;
+  padding:8px}
+.fg-stage-tag{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.fg-stage-cell .fg-node{border:none;padding:0;background:transparent;width:100%}
+
+/* 层级带 */
+.fg-band{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);
+  border-radius:4px;padding:8px 10px;margin-bottom:8px}
+.fg-band:last-child{margin-bottom:0}
+.fg-band-up{background:var(--accent-soft)}
+.fg-band-down{background:#fbfaf6}
+.fg-band-tag{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.fg-band-items{display:flex;gap:8px;flex:1 1 auto;flex-wrap:wrap}
+.fg-band-items .fg-chip{flex:0 1 auto;padding:6px 10px;font-size:12.3px}
+
+/* 卡片网格 */
+.fg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fg-card{padding:9px 10px}
+
+/* 注释条与 caption */
+.fg-notes{margin-top:8px}
+.fg-note{border:1px dashed var(--gold);background:var(--gold-soft);border-radius:3px;
+  padding:5px 9px;font-size:11.5px;line-height:1.6;color:#6b4c10;margin-bottom:5px}
+.fg-note:last-child{margin-bottom:0}
+.fg-caption{margin-top:7px;font-size:11.8px;line-height:1.7;color:var(--ink-mute);text-align:center}

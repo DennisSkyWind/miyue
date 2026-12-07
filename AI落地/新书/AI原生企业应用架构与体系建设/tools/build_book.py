@@ -9,6 +9,7 @@
 - 出版排版：中英文间距、直角引号、表格、页眉页脚样式。
 """
 import re, html, os, glob, json, sys
+import figcontent, fightml
 
 ROOT = "/home/ubuntu/miyue/AI落地/新书/AI原生企业应用架构与体系建设"
 SRC_DIR = os.path.join(ROOT, "正文")
@@ -125,11 +126,18 @@ def parse_fig(title):
             for piece in re.split(r'／|/', inner):
                 add(piece)
 
-    # 2) 结构说明：脱去括注后按 ，、 → / 切分
+    # 2) 结构说明：按 ，、 → / 切分
+    #    ★ 括注内容必须保留 —— 括注正是实体明细的存放处
+    #      （例：「五项状态检查（容器运行 / 同步一致 / 域名可达 / …）」）
+    #      v2 曾在这一步把括注整段删掉，导致全库 72% 的图丢失明细。
     if detail:
-        flat = re.sub(r'（[^）]*）', '', detail)
-        # 先把「…」引号内的内容当作整体，避免引号内的逗号把词切断
-        flat = re.sub(r'「([^」]*)」', lambda m: '「' + m.group(1).replace('，', '·').replace('、', '·') + '」', flat)
+        # 先把引号内的分隔符换成中点，避免引号内的逗号/顿号把词切断
+        flat = re.sub(r'「([^」]*)」',
+                      lambda m: '「' + m.group(1).replace('，', '·').replace('、', '·') + '」',
+                      detail)
+        flat = re.sub(r'"([^"]*)"',
+                      lambda m: '「' + m.group(1).replace('，', '·').replace('、', '·') + '」',
+                      flat)
         for c in re.split(r'[；;]', flat):
             c = c.strip()
             if not c:
@@ -137,33 +145,33 @@ def parse_fig(title):
             for piece in re.split(r'\s*→\s*|\s*/\s*|，|、|·', c):
                 add(piece)
 
-    return main, detail, els[:14]
+        # 2b) 括注内的实体明细单独收集（它们通常正是"图里该画的东西"）
+        for m in re.finditer(r'[（(]([^）)]{2,})[）)]', detail):
+            inner = m.group(1)
+            for sub in re.split(r'\s*→\s*|\s*/\s*|，|、|·', inner):
+                add(sub)
+
+    return main, detail, els[:40]
 
 
 FIG_COUNTER = {'n': 0}
 FIG_INDEX = []
 
 
-FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figures')
-
-
-def fig_svg(num):
-    """若 tools/figures/<num>.html 存在则返回其内容（已绘制的图），否则 None"""
-    p = os.path.join(FIG_DIR, num + '.html')
-    if os.path.exists(p):
-        with open(p, encoding='utf-8') as fh:
-            c = fh.read().strip()
-        if c:
-            return c
-    return None
+FIG_MANUAL = []          # 缺少实体数据、需人工补画的图
 
 
 def render_fig(num, title):
+    """图示渲染：用 HTML+CSS 结构（不依赖外部图片、不依赖 JS）。
+
+    实体不足 2 个的图不画 —— 保留占位块并登记待办（诚实降级）。
+    """
     main, detail, els = parse_fig(title)
     FIG_COUNTER['n'] += 1
     FIG_INDEX.append((num, main, detail, els))
-    svg = fig_svg(num)
-    if svg:
+    spec = figcontent.figure_spec(num, main, detail, els)
+    body = fightml.render_figure(spec) if spec['ok'] else ''
+    if body:
         return ('<figure class="fig fig-drawn">'
                 '<div class="fig-stage fig-stage-drawn">'
                 '<div class="fig-no">图 %s</div>'
@@ -171,7 +179,10 @@ def render_fig(num, title):
                 '%s'
                 '</div>'
                 '<figcaption>图 %s　%s</figcaption>'
-                '</figure>') % (inline(num), inline(main), svg, inline(num), inline(main))
+                '</figure>') % (inline(num), inline(main), body, inline(num), inline(main))
+    # 缺少实体数据：保留占位块 + 登记待办
+    FIG_MANUAL.append({'num': num, 'title': main, 'why': spec.get('why', ''),
+                       'raw_els': els})
     li = ''.join('<li>%s</li>' % inline(e) for e in els)
     els_html = ('<ol class="fig-els">%s</ol>' % li) if li else ''
     return ('<figure class="fig">'
@@ -365,22 +376,20 @@ def parse_md(md):
 # ---------------- 章节顺序 ----------------
 ORDER = [
     ("引言_企业要建的不是一堆AI应用.md", "引言", None),
-    ("第01章_范式_企业应用为什么会换代.md", "第 01 章", "第一编　范式"),
-    ("第02章_什么该AI原生化_什么不该.md", "第 02 章", "第二编　选择"),
-    ("第03章_反模式_三类走错的路.md", "第 03 章", "第三编　反模式"),
-    ("第04章_框架_公司级AI原生应用架构长什么样.md", "第 04 章", "第四编　框架"),
-    ("第05章_接入_存量系统怎么接进公司级框架.md", "第 05 章", "第五编　接入"),
-    ("第06章_自建_业务部门自建AI原生应用.md", "第 06 章", "第六编　自建"),
-    ("第07章_应用_注册发现与复用.md", "第 07 章", "第七编　应用"),
-    ("第08章_身份_统一身份权限与上下文穿透.md", "第 08 章", "第八编　身份"),
-    ("第09章_统一能力底座.md", "第 09 章", "第九编　底座"),
-    ("第10章_数据与知识底座.md", "第 10 章", "第十编　数据与知识"),
-    ("第11章_评测_可观测与回滚.md", "第 11 章", "第十一编　评测"),
-    ("第12章_治理_管理体系.md", "第 12 章", "第十二编　治理"),
-    ("第13章_分工_人机分工与责任交接面.md", "第 13 章", "第十三编　分工"),
-    ("第14章_需求_需求体系.md", "第 14 章", "第十四编　需求"),
-    ("第15章_算账_度量与算账.md", "第 15 章", "第十五编　算账"),
-    ("第16章_演进_演进路线.md", "第 16 章", "第十六编　演进"),
+    ("第01章_起点_AI应用雨后春笋怎么管.md", "第 01 章", "第一编　起点"),
+    ("第02章_框架_公司级AI原生应用架构长什么样.md", "第 02 章", "第二编　框架"),
+    ("第03章_接入_存量系统怎么接进公司级框架.md", "第 03 章", "第二编　框架"),
+    ("第04章_自建_业务部门自建AI原生应用.md", "第 04 章", "第二编　框架"),
+    ("第05章_应用_注册发现与复用.md", "第 05 章", "第二编　框架"),
+    ("第06章_身份_统一身份权限与上下文穿透.md", "第 06 章", "第二编　框架"),
+    ("第07章_统一能力底座.md", "第 07 章", "第二编　框架"),
+    ("第08章_数据与知识底座.md", "第 08 章", "第二编　框架"),
+    ("第09章_评测_可观测与回滚.md", "第 09 章", "第二编　框架"),
+    ("第10章_治理_管理体系.md", "第 10 章", "第三编　体系"),
+    ("第11章_分工_人机分工与责任交接面.md", "第 11 章", "第三编　体系"),
+    ("第12章_需求_需求体系.md", "第 12 章", "第三编　体系"),
+    ("第13章_算账_度量与算账.md", "第 13 章", "第三编　体系"),
+    ("第14章_演进_演进路线.md", "第 14 章", "第三编　体系"),
     ("附录_参考架构与准入模板与自检清单.md", "附录", None),
 ]
 
@@ -479,24 +488,10 @@ tbody tr:nth-child(even){background:#fdfaf3}
 .quote-line{margin:1.25em 0;padding:.85em 1.2em;background:var(--gold-soft);
   border-left:4px solid var(--gold);border-radius:0 3px 3px 0;font-size:16px;font-weight:700;
   color:#6b4c10;letter-spacing:.02em;page-break-inside:avoid;break-inside:avoid}
-figure.fig{margin:1.5em 0 1.7em;page-break-inside:avoid;break-inside:avoid}
-.fig-stage{background:#fbfaf6;border:1.5px dashed var(--rule);border-radius:4px;padding:20px 24px 18px;
   position:relative;text-align:left}
-.fig-no{font-family:var(--sans);font-size:12px;letter-spacing:.16em;color:var(--accent);
   margin-bottom:6px;font-weight:600}
-.fig-name{font-family:var(--sans);font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.6;margin-bottom:4px}
-.fig-detail{font-size:13.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:12px;
   overflow-wrap:anywhere;word-break:break-all;line-break:strict}
-.fig-pending{display:inline-block;font-family:var(--sans);font-size:11.5px;color:var(--ink-mute);
   border:1px solid var(--rule);border-radius:2px;padding:2px 9px;letter-spacing:.08em;margin-bottom:12px}
-.fig-stage-drawn{background:#fff;border:1.2px solid var(--rule);border-style:solid;padding:14px 16px 12px}
-.fig-stage-drawn .fig-name{margin-bottom:8px}
-.fig-draw svg{width:100%;height:auto;display:block;max-width:100%}
-.fig-draw text{font-family:var(--sans)}
-.fig-els{margin:0;padding-left:1.5em;font-family:var(--sans);font-size:13px;line-height:1.85;color:var(--ink-soft)}
-.fig-els li{margin:.18em 0}
-.fig-els li::marker{color:var(--accent);font-weight:700}
-figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-mute);text-align:center;
   margin-top:9px;letter-spacing:.02em}
 hr.sep{border:0;border-top:1px solid var(--rule-soft);margin:2.2em 0}
 .backtop{font-family:var(--sans);font-size:12px;color:var(--ink-mute);text-align:center;
@@ -549,7 +544,7 @@ def build():
   <div class="orn"></div>
   <div class="sub">不是改造存量系统，而是建立一套全新的公司级 AI Native 应用架构</div>
   <div class="author">AI 落地实践者</div>
-  <div class="pub">出版形态构建稿 · 2026-11-30</div>
+  <div class="pub">出版形态构建稿 · 2026-12-04</div>
 </section>
 
 <section class="copyright">
@@ -559,9 +554,9 @@ def build():
   <p>正文中标注为「本书归纳」「通用做法」「方案设计」的内容，是作者依素材提炼的方法论，不代表任何一家企业的既有实践。</p>
   <p>图示部分以图块形式给出图号、图题与图元清单，依据正文图题生成，供绘制与审阅时使用。</p>
   <div class="row"><span>书名</span><span>AI原生企业应用架构与体系建设</span></div>
-  <div class="row"><span>体量</span><span>81 个写作单元 · 79 小节 · 约 20.7 万字 · 84 张图示</span></div>
+  <div class="row"><span>体量</span><span>84 个写作单元 · 79 小节 · 约 22.4 万字 · 84 张图示</span></div>
   <div class="row"><span>版本</span><span>成书版 v1.0（待作者审阅）</span></div>
-  <div class="row"><span>日期</span><span>2026-11-30</span></div>
+  <div class="row"><span>日期</span><span>2026-12-04</span></div>
 </section>
 
 <section class="toc">
@@ -575,7 +570,7 @@ def build():
 </div>
 </body>
 </html>
-""" % (CSS, ''.join(toc_html), '\n'.join(body))
+""" % (CSS + fightml.FIG_CSS, ''.join(toc_html), '\n'.join(body))
 
     open(OUT, 'w', encoding='utf-8').write(doc)
     print("HTML 输出:", OUT, os.path.getsize(OUT) // 1024, "KB")
@@ -583,6 +578,13 @@ def build():
     # 输出图示索引供审阅
     json.dump(FIG_INDEX, open(os.path.join(ROOT, "图示索引.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
+    # 需人工补画的图（实体数据不足，程序不出假图）
+    todo = {"manual": FIG_MANUAL, "count": len(FIG_MANUAL)}
+    os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
+    json.dump(todo, open(os.path.join(ROOT, "build", "fig_manual_todo.json"), "w",
+                         encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("图示: CSS 渲染 %d 张 / 需人工 %d 张"
+          % (FIG_COUNTER['n'] - len(FIG_MANUAL), len(FIG_MANUAL)))
     return FIG_INDEX
 
 
