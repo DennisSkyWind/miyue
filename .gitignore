@@ -1,3 +1,9 @@
 .DS_Store
 *.log
 *.tmp
+
+# ---- 第二本书工作区：本地脱敏词表与构建中间产物不入库 ----
+.desensitize_words.local.txt
+**/.desensitize_words.local.txt
+__pycache__/
+*.pyc
