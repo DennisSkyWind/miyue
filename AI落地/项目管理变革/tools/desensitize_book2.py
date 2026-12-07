@@ -117,6 +117,19 @@ def desensitize_text(t, words):
         if n:
             t = t.replace(w, rep)
             hits[w] = n
+    # ★ 后处理：逐行校验粗体标记是否成对。
+    #   作者手写时偶有多打 ** 的行（如 "…**逐级汇总的节奏**"），
+    #   只在整行 ** 数为奇数、且行尾是 ** 时，才去掉行尾那一个。
+    #   ★ 绝不能用正则全局匹配 "行尾的 **"——那会误伤所有正常以加粗收尾的表格行。
+    lines = t.split('\n')
+    fixed = 0
+    for i, ln in enumerate(lines):
+        if ln.count('**') % 2 == 1 and ln.rstrip().endswith('**'):
+            lines[i] = ln.rstrip()[:-2].rstrip()
+            fixed += 1
+    if fixed:
+        t = '\n'.join(lines)
+        hits['[粗体配对]'] = hits.get('[粗体配对]', 0) + fixed
     return t, hits
 
 
