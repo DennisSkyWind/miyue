@@ -170,6 +170,20 @@ def strip_appendix_g(md: str) -> str:
     return "\n".join(out)
 
 
+
+def load_local_watchlist():
+    """敏感词检查表：真实值只存在本地不入库的文件里，脚本本身不含真值。"""
+    import json
+    import os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     ".sensitive_watchlist.json")
+    if os.path.exists(p):
+        try:
+            return json.load(open(p, encoding="utf-8"))
+        except Exception:
+            pass
+    return []
+
 def main():
     parts = [HEADER]
     for fn, label in CHAPTERS:
@@ -205,7 +219,7 @@ def main():
     cn = len(re.findall(r"[一-鿿]", text))
     print(f"✅ {OUT.name}  总行数 {text.count(chr(10))}  中文字 {cn:,}")
     print(f"   待核实 {text.count('【待核实】')}  作者 {text.count('作者')}")
-    for kw in ["作者", "家人", "某大学", "宠物群"]:
+    for kw in load_local_watchlist():
         if kw in text:
             print(f"   !! 敏感命中: {kw}")
 
